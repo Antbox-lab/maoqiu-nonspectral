@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张量逆·非谱支：κ² 的普适闭式与适用边界（473–501）</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #555;
+    --line: #ddd;
+    --bg: #fafaf8;
+    --card: #ffffff;
+    --accent: #2b5d8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+  }
+  main { max-width: 760px; margin: 0 auto; }
+  header.hero {
+    padding: 32px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { font-size: 1.35rem; line-height: 1.5; margin: 0 0 18px; }
+  h2 { font-size: 1.08rem; margin: 32px 0 12px; color: var(--accent); }
+  p { margin: 10px 0; }
+  .formula {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    overflow-x: auto;
+    font-size: 0.98rem;
+  }
+  .formula .main { font-size: 1.1rem; font-weight: 600; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f2f5f8; }
+  figure { margin: 22px 0; }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+  }
+  figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 8px; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  ul { padding-left: 1.4em; }
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); }
+  .tag { display: inline-block; margin-right: 0.5em; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>张量逆·非谱支：κ² 的普适闭式与适用边界（473–501）</h1>
+    <div class="formula">
+      <div class="main">κ² ≃ a₂ · A(a₃/a₂)</div>
+      <p>A(α) = 4 α x⁴ y⁴ (x − y)² / (x⁴ + α y⁴)³，　x = 1/(1+μ)，y = 1/(α+μ)</p>
+      <p>μ = μ(α) 由一元十二次方程 3G₄G₅G₆ − G₄²G₇ − 2G₅³ = 0 定，其中 G_k = x^k + α y^k；最高次系数 c₁₂ = −α(1−α)⁴。</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>这是什么</h2>
+    <p>一个三模式随机张量（谱 a₁ ≥ a₂ ≥ a₃ &gt; 0）的正则逆，在<strong>“两小一大”</strong>的谱形下，其“毛球”（正则逆的几何幅值）满足上式。这是形状型量的实验结论，不是定理：闭式的成立依赖“两小一大”的谱形与 r 足够小；中段与大 r 端只有数值谱，不做插值外推。</p>
+    <div class="formula note">
+      原始定义式（可直接算）：κ² = S₄⁻³ · (4 S₄ S₆ − 4 S₅²)，　S_k = Σᵢ aᵢ / (aᵢ + λ)^k。<br>
+      口径：分子是 aᵢ，不是 aᵢ^k（写错会把真根放大 43 倍）。
+    </div>
+  </section>
+
+  <section>
+    <h2>四条已验证的边界</h2>
+    <table>
+      <thead>
+        <tr><th>项</th><th>值 / 界</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>小 r 极限</td><td>κ²/r → 0.44730676（α = 0.30），六位不起伏</td></tr>
+        <tr><td>极限 μ</td><td>μ → 1.6931654，与方程零点八位吻合</td></tr>
+        <tr><td>2% 精度界</td><td>r ≈ 0.02；0.006 时 0.5%，0.0015 时 0.1%</td></tr>
+        <tr><td>谱比门槛</td><td>b ≲ 0.02（严）– 0.04（宽），过线无驻点</td></tr>
+        <tr><td>中段 0.02 &lt; r &lt; 0.10</td><td>只由数值谱承担，不构造解析式</td></tr>
+        <tr><td>大 r 端</td><td>0.10 高估 11% → 0.33 高估 53%，是渐近线而非恒等式</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>折返点</h2>
+    <div class="formula">
+      r* = 0.3383，α* = 0.1207，λ* = 0.7425，κ² = 0.4957；<br>
+      在 (r*, α*, λ*) 处 E = E_λ = 0，为<strong>二重根</strong>。
+    </div>
+    <p>不是断，是判别式归零：不是“无解”，也不是“新支诞生”。数值上 ∂_λ E / ∂_r E = 3.6×10⁻¹⁷，为真零。</p>
+  </section>
+
+  <section>
+    <h2>1/2 关门</h2>
+    <p>κ² 的峰<strong>不在 1/2</strong>，也不顶到 1/2。几何族 (1, x, x²) 的驻点值在 x = 0.3005 处恰好穿越 0.5，只是穿越值；400 例随机普查最高 1.19、中位 0.21，无全域上界。</p>
+  </section>
+
+  <section>
+    <h2>图上那条红支是什么（B 支）</h2>
+    <p>三张图里除主支（蓝）外的红支（B），不是主支的分叉，是<strong>另一个真支</strong>：α &gt; 1，不在“两小一大”族里（第二根比第一根还大），所以本仓库的闭式对它无效；图 3 只画它的数值轨迹，不拿它做闭式对照。闭式只对蓝支、且只在 r ≲ 0.02 那一段有效。</p>
+  </section>
+
+  <section>
+    <h2>图</h2>
+    <figure>
+      <img src="./fig1_main_branch.png" alt="κ² 对 r 全谱图：主支">
+      <figcaption>图 1　κ² 对 r 全谱（闭式只到 0.03，2% 界在 0.02，474 八点自 0.10 起，折返 0.3383）。</figcaption>
+    </figure>
+    <figure>
+      <img src="./fig2_closedform.png" alt="A(α) 闭式对实测三点对照图">
+      <figcaption>图 2　A(α) 闭式对实测三点；rA(α(r)) 压主支；μ* 与实测漂移。</figcaption>
+    </figure>
+    <figure>
+      <img src="./fig3_skeleton.png" alt="主支与 B 支骨架、折返竖线">
+      <figcaption>图 3　主支（蓝）与 B 支（红）、折返竖线。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>未闭合项（如实记）</h2>
+    <ul>
+      <li>中段 α(r) 的解析式 —— 未闭合，见小结第七节。</li>
+      <li>大 r 端的修正项 —— 未闭合，见小结第七节。</li>
+      <li>C 支 0.31 之上 —— 未闭合，见小结第七节。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><span class="tag">知 &amp; 珩 定版 · 2026-12-07</span><a href="https://github.com/antlee160429-collab/maoqiu-nonspectral">GitHub 仓库</a></p>
+    <p>册子 / 脚本 / 基线包留本地，不进公开页。</p>
+  </footer>
+
+</main>
+</body>
+</html>
